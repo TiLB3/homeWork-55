@@ -4,6 +4,7 @@ import {useState} from "react";
 import type {IngredientState} from "./types";
 import IngredientBlocks
   from "./components/IngredientBlocks/IngredientBlocks.tsx";
+import TotalPrice from "./components/TotalPrice/TotalPrice.tsx";
 
 const App = () => {
   const [ingredients, setIngredients] = useState<IngredientState[]>([
@@ -15,6 +16,15 @@ const App = () => {
 
   const [totalPrice, setTotalPrice] = useState(30);
 
+  const getTotalPrice = (ingredients: IngredientState[]) => {
+    setTotalPrice(INGREDIENTS.reduce((acc, item, index) => {
+      if (ingredients[index].count > 0) acc += item.price * ingredients[index].count;
+
+      return acc
+    }, 0));
+
+  }
+
   const deleteOneIngredient = (nameOfIngredient: string) => {
     const indexOfIngredient = ingredients.findIndex(({name}) => name === nameOfIngredient);
 
@@ -25,6 +35,7 @@ const App = () => {
       newIngredients[indexOfIngredient] = newIngredient
 
       setIngredients(newIngredients);
+      getTotalPrice(newIngredients);
     }
   }
 
@@ -37,16 +48,21 @@ const App = () => {
           deleteOneIngredient={deleteOneIngredient}
         />
 
-        <div className="Burger">
-          <div className="BreadTop">
-            <div className="Seeds1"></div>
-            <div className="Seeds2"></div>
+
+        <div className={"burger-wrapper"}>
+          <div className="Burger">
+            <div className="BreadTop">
+              <div className="Seeds1"></div>
+              <div className="Seeds2"></div>
+            </div>
+            <div className="Salad"></div>
+            <div className="Cheese"></div>
+            <div className="Meat"></div>
+            <div className="BreadBottom"></div>
           </div>
-          <div className="Salad"></div>
-          <div className="Cheese"></div>
-          <div className="Meat"></div>
-          <div className="BreadBottom"></div>
+          <TotalPrice totalPrice={totalPrice}/>
         </div>
+
       </div>
     </>
   )
