@@ -3,3 +3,8 @@ export interface Ingredient {
   price: number;
   image: string;
 }
+
+export interface IngredientState {
+  name: string;
+  count: number;
+}
