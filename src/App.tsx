@@ -14,10 +14,12 @@ const App = () => {
     {name: 'Bacon', count: 0},
   ]);
 
+  const [listOfIngridients, setListOfIngridients] = useState<string[]>([]);
+
   const [totalPrice, setTotalPrice] = useState(30);
 
   const getTotalPrice = (ingredients: IngredientState[]) => {
-    setTotalPrice(INGREDIENTS.reduce((acc, item, index) => {
+    setTotalPrice(30 + INGREDIENTS.reduce((acc, item, index) => {
       if (ingredients[index].count > 0) acc += item.price * ingredients[index].count;
 
       return acc
@@ -39,6 +41,17 @@ const App = () => {
     }
   }
 
+  const addIngredient = (nameOfIngredient: string) => {
+    const indexOfIngredient = ingredients.findIndex(({name}) => name === nameOfIngredient);
+    const newIngredients = [...ingredients];
+    const newIngredient = {...newIngredients[indexOfIngredient]};
+    newIngredient.count++;
+    newIngredients[indexOfIngredient] = newIngredient
+
+    setIngredients(newIngredients);
+    getTotalPrice(newIngredients);
+  }
+
   return (
     <>
       <div className="container">
@@ -46,6 +59,7 @@ const App = () => {
           ingredients={ingredients}
           INGREDIENTS={INGREDIENTS}
           deleteOneIngredient={deleteOneIngredient}
+          addIngredient={addIngredient}
         />
 
 
@@ -60,7 +74,7 @@ const App = () => {
             <div className="Meat"></div>
             <div className="BreadBottom"></div>
           </div>
-          <TotalPrice totalPrice={totalPrice}/>
+          <TotalPrice totalPrice={totalPrice} />
         </div>
 
       </div>

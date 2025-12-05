@@ -5,9 +5,10 @@ interface Props {
   INGREDIENTS: Ingredient[];
   deleteOneIngredient: (nameOfIngredient: string) => void;
   ingredients: IngredientState[];
+  addIngredient: (nameOfIngredient: string) => void;
 }
 
-const IngredientBlocks: React.FC<Props> = ({INGREDIENTS, deleteOneIngredient,ingredients}) => {
+const IngredientBlocks: React.FC<Props> = ({INGREDIENTS, deleteOneIngredient,ingredients,addIngredient}) => {
   return (
     <div className={"ingredients-wrapper"}>
       {INGREDIENTS.map((ingredient, index) => (
@@ -17,6 +18,7 @@ const IngredientBlocks: React.FC<Props> = ({INGREDIENTS, deleteOneIngredient,ing
           name={ingredient.name}
           count={ingredients[index].count}
           deleteOneIngredient={() => deleteOneIngredient(ingredient.name)}
+          addIngredient={addIngredient}
         />))
       }
     </div>

@@ -6,12 +6,14 @@ interface Props {
   name: string;
   count: number;
   deleteOneIngredient: MouseEventHandler;
+  addIngredient: (nameOfIngredient: string) => void;
 }
 
-const IngredientBlock: React.FC<Props> = ({image, name, count, deleteOneIngredient}) => {
+const IngredientBlock: React.FC<Props> = ({image, name, count, deleteOneIngredient,addIngredient}) => {
   return (
     <div className="ingridient-block">
       <Button
+        addIngredient={() => addIngredient(name)}
         img={image}
       />
       <span className={"ingredient-name"}>{name}</span>
