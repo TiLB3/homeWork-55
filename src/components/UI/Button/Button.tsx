@@ -1,17 +1,20 @@
-import '../Button/Button.css'
-import type {MouseEventHandler} from "react";
+import type { MouseEventHandler } from 'react';
+import '../Button/Button.css';
 
 interface Props {
-  img: string;
+  calcIngredientSum: MouseEventHandler;
   name?: string;
-  addIngredient: MouseEventHandler
+  image: string;
 }
 
-const Button: React.FC<Props> = ({img, name,addIngredient}) => {
+const Button: React.FC<Props> = ({ name, image, calcIngredientSum }) => {
   return (
-    <button className={"ingredient-btn"} onClick={addIngredient}>
+    <button
+      className={'ingredient-btn'}
+      onClick={calcIngredientSum}
+    >
       <img
-        src={img}
+        src={image}
         alt={name}
       />
       {name}
