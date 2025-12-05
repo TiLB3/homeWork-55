@@ -1,16 +1,19 @@
 .ingredient-btn {
   background-color: white;
   padding: 0;
-  border-radius: 5px;
-  border-color: transparent;
+  border-radius: 50%;
+  border: 2px solid transparent;
 }
 
 .ingredient-btn:hover {
-  border-color: black;
+  border: 2px solid lightslategray;
+  transition: 0.5s;
 }
 
 .ingredient-btn img {
   display: block;
   width: 80px;
   height: 80px;
+  border-radius: 50%;
+
 }

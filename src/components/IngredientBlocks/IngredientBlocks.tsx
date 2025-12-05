@@ -9,7 +9,7 @@ interface Props {
 
 const IngredientBlocks: React.FC<Props> = ({INGREDIENTS, deleteOneIngredient,ingredients}) => {
   return (
-    <>
+    <div className={"ingredients-wrapper"}>
       {INGREDIENTS.map((ingredient, index) => (
         <IngredientBlock
           key={index}
@@ -19,7 +19,7 @@ const IngredientBlocks: React.FC<Props> = ({INGREDIENTS, deleteOneIngredient,ing
           deleteOneIngredient={() => deleteOneIngredient(ingredient.name)}
         />))
       }
-    </>
+    </div>
   );
 };
 
